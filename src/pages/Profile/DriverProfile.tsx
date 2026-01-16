@@ -50,15 +50,15 @@ const DriverProfile = () => {
   const handleSave = async () => {
     const payload: UpdateDriverProfilePayload = {
         driverId: driverId!,
+        userId: user?.userId!,
         fullName: profile.name,
         email: profile.email,
         phoneNumber: profile.phone,
         companyId: Number(profile.companyCode),
         licenseNumber: profile.licenseNumber,
-        licenseExpiryDate: profile.licenseExpiry,
+        licenseExpiryDate: profile.licenseExpiry.split("T")[0],
         availabilityStatus : "Available"
       };
-      debugger
     try {
         await UpdateDriverProfile(payload);
         setIsEditing(false);
@@ -129,7 +129,7 @@ const DriverProfile = () => {
             )}
           </div>
 
-          <div>
+          {/* <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
             {isEditing ? (
               <input
@@ -143,7 +143,7 @@ const DriverProfile = () => {
                 <span>{profile.phone}</span>
               </div>
             )}
-          </div>
+          </div> */}
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
@@ -161,7 +161,7 @@ const DriverProfile = () => {
             )}
           </div>
 
-          <div>
+          {/* <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Company ID / Code</label>
             {isEditing ? (
               <input
@@ -175,7 +175,7 @@ const DriverProfile = () => {
                 <span>{profile.companyCode}</span>
               </div>
             )}
-          </div>
+          </div> */}
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">License Number</label>

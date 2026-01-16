@@ -114,6 +114,7 @@ export interface CompanyRegistrationPayload {
 
   export interface UpdateDriverProfilePayload {
     driverId: number;
+    userId: number;
     fullName: string;
     email: string;
     phoneNumber: string;

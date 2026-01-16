@@ -252,7 +252,7 @@ const DriverDashbard = () => {
               <tr className="border-b border-gray-200">
                 <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Date</th>
                 <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Route</th>
-                <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Distance</th>
+                {/* <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Distance</th> */}
                 <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Status</th>
               </tr>
             </thead>
@@ -261,7 +261,7 @@ const DriverDashbard = () => {
                 <tr key={trip.id} className="border-b border-gray-100 hover:bg-gray-50">
                   <td className="py-3 px-4 text-sm text-gray-800">{trip.date}</td>
                   <td className="py-3 px-4 text-sm text-gray-800">{trip.route}</td>
-                  <td className="py-3 px-4 text-sm text-gray-600">{trip.distance}</td>
+                  {/* <td className="py-3 px-4 text-sm text-gray-600">{trip.distance}</td> */}
                   <td className="py-3 px-4">
                     {(() => {
                       const statusKey = trip.status.toLowerCase();

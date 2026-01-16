@@ -26,7 +26,7 @@ const Navbar = ({
   onProfileClick,
   onLogout,
 }: Props) => {
-  const displayName = userName || "User";
+  const displayName = userName || "Profile";
   const user = getUser();
   const userRole = user?.role;
 

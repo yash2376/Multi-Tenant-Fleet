@@ -23,9 +23,9 @@ export const UpdateCompanyProfile = async (payload: UpdateCompanyProfilePayload)
 };
 
 export const UpdateDriverProfile = async (payload: UpdateDriverProfilePayload): Promise<{ message: string }> => {
-    const response = await AxiosPost(`${ENDPOINT}/UpdateDriver`,payload,false);
+    const response = await AxiosPost(`${ENDPOINT}/UpdateDriver`,payload,false) as { data: { message: string } };
     return response.data;
-};
+  };
 
 export const UpdateDispatcherProfile = async (payload: UpdateDispatcherProfilePayload): Promise<{ message: string }> => {
     const response = await AxiosPost("api/User/UpdateDispatcher",payload,false);

@@ -288,7 +288,7 @@ const AddDriver = () => {
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              License Expiry Date
+              License Expiry Date (must be in the future)
             </label>
             <input
               type="date"

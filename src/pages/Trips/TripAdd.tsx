@@ -67,7 +67,6 @@ const TripAdd = () => {
   // }, [isEditMode, comapanyId]);  
 
   useEffect(() => {
-    debugger
     if (!comapanyId) return;
 
     const loadResources = async () => {
@@ -95,34 +94,33 @@ const TripAdd = () => {
     formData.scheduledEndTime
   ]);
 
-  // useEffect(() => {
-  //   if (!isEditMode || !tripId) return;
+  useEffect(() => {
+    if (!isEditMode || !tripId) return;
 
-  //   const loadTrip = async () => {
-  //     try {
-  //       const response = await getTripById(Number(tripId));
-  //       debugger
-  //       if (response?.success) {
-  //         const t = response.data;
-  //         setFormData({
-  //           trip_id: tripId.toString(),
-  //           company_id: comapanyId?.toString() ?? "",
-  //           vehicle_id: t.vehicleId ? t.vehicleId.toString() : "",
-  //           driver_id: t.driverId ? t.driverId.toString() : "",
-  //           origin: t.origin,
-  //           destination: t.destination,
-  //           scheduledStartTime: t.scheduledStartTime,
-  //           scheduledEndTime: t.scheduledEndTime,
-  //           tripStatus: t.tripStatus || 'Planned',
-  //         });
-  //       }
-  //     } catch (err) {
-  //       console.error("Failed to load trip", err);
-  //     }
-  //   };
+    const loadTrip = async () => {
+      try {
+        const response = await getTripById(Number(tripId));
+        if (response?.success) {
+          const t = response.data;
+          setFormData({
+            trip_id: tripId.toString(),
+            company_id: comapanyId?.toString() ?? "",
+            vehicle_id: t.vehicleId ? t.vehicleId.toString() : "",
+            driver_id: t.driverId ? t.driverId.toString() : "",
+            origin: t.origin,
+            destination: t.destination,
+            scheduledStartTime: t.scheduledStartTime,
+            scheduledEndTime: t.scheduledEndTime,
+            tripStatus: t.tripStatus || 'Planned',
+          });
+        }
+      } catch (err) {
+        console.error("Failed to load trip", err);
+      }
+    };
 
-  //   loadTrip();
-  // }, [isEditMode, tripId, comapanyId]);
+    loadTrip();
+  }, [isEditMode, tripId, comapanyId]);
 
   const validateForm = () => {
     const newErrors: typeof errors = {};
@@ -252,7 +250,7 @@ const TripAdd = () => {
 
             <div>
               <label className="block mb-1.5 text-sm font-medium text-gray-700">
-                Origin *
+                Origin * (atleast 3 char)
               </label>
               <input
                 placeholder="Origin Location"
@@ -270,7 +268,7 @@ const TripAdd = () => {
 
             <div>
               <label className="block mb-1.5 text-sm font-medium text-gray-700">
-                Destination *
+                Destination * (atleast 3 char)
               </label>
               <input
                 placeholder="Destination Location"

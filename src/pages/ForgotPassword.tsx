@@ -16,7 +16,6 @@ const ForgotPassword = () => {
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
   const handleSubmit = async (e: React.FormEvent) => {
-    debugger
     e.preventDefault();
 
     if (!email.trim()) {

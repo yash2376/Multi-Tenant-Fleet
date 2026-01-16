@@ -52,7 +52,6 @@ const TripDecisionPage = () => {
     if (!selectedTrip) return;
     try {
         const res = await acceptTrip(driverId || 0, Number(selectedTrip.id));
-      debugger
       if (res.success) {
         toast.success("Trip accepted successfully");
         navigate("/dashboard/driver");

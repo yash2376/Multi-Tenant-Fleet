@@ -49,7 +49,7 @@ const DashboardLayout = () => {
         />
 
         <main className="flex-1 min-w-0 p-4 lg:p-6 lg:ml-64 overflow-x-auto w-full">
-          <div className="mx-auto min-w-0">
+          <div className="mx-auto min-w-0 lg:pr-[223px]">
             <Outlet />
           </div>
         </main>

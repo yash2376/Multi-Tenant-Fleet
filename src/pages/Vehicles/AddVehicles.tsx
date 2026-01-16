@@ -189,7 +189,7 @@ const AddVehicles = () => {
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              VIN
+              VIN (must be 17 Char)
             </label>
             <input
               value={formData.vin}
